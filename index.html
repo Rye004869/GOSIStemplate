@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOSIS – Perjalanan nyaman sesama perempuan</title>
+  <meta name="description"
+    content="GOSIS adalah layanan perjalanan motor dan mobil khusus perempuan, dengan driver perempuan dan fitur keamanan yang mudah dijangkau.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap"
+    rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    :root {
+      --bg: #f4faf6;
+      --ink: #0f2f26;
+      --muted: #5a6f67;
+      --g: #0b5c47;
+      --g2: #0d7a5f;
+      --mint: #dcf0e6;
+      --peach: #fde4d9;
+      --coral: #df6c50;
+      --dark: #0d2a22;
+      --line: #d9e6df;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 6px
+    }
+
+    .i {
+      width: 1.15em;
+      height: 1.15em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--g)
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -.01em
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin: 14px 0 18px
+    }
+
+    em {
+      font-style: italic;
+      color: var(--g2)
+    }
+
+    section {
+      padding: 96px 0
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 46ch
+    }
+
+    /* buttons & links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 0;
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn-g {
+      background: var(--g);
+      color: #fff
+    }
+
+    .btn-g:hover {
+      background: #094a39;
+      transform: translateY(-1px)
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--g)
+    }
+
+    .link:hover .i {
+      transform: translateX(3px)
+    }
+
+    .link .i {
+      transition: transform .2s
+    }
+
+    .ticks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      list-style: none;
+      margin: 28px 0;
+      font-size: 14px;
+      color: var(--ink)
+    }
+
+    .ticks.col {
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .ticks li {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .ticks .i {
+      color: var(--g2)
+    }
+
+    /* nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 250, 246, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    header.scrolled {
+      border-color: var(--line);
+      box-shadow: 0 6px 24px rgba(15, 47, 38, .06)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: .02em
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--g);
+      display: grid;
+      place-items: center
+    }
+
+    .logo .i {
+      width: 22px;
+      height: 22px
+    }
+
+    .links {
+      display: flex;
+      gap: 36px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted)
+    }
+
+    .links a:hover {
+      color: var(--g)
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--ink)
+    }
+
+    .burger .i {
+      width: 26px;
+      height: 26px
+    }
+
+    /* hero */
+    .hero {
+      padding: 72px 0 88px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--g)
+    }
+
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral)
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 6.4vw, 76px);
+      margin: 28px 0 22px
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      max-width: 44ch
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      margin-top: 34px
+    }
+
+    .art {
+      position: relative;
+      padding: 0 0 28px 28px
+    }
+
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: -24px -24px 0 56px;
+      background: var(--peach);
+      border-radius: 6px
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4/4.6;
+      background: linear-gradient(180deg, #cfe9f2 0%, #e9f4ee 62%, #cdd9cf 62%)
+    }
+
+    .photo svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .float {
+      position: absolute;
+      left: 0;
+      bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 18px 40px rgba(15, 47, 38, .16)
+    }
+
+    .float .logo {
+      width: 42px;
+      height: 42px;
+      background: var(--mint)
+    }
+
+    .float b {
+      display: block;
+      font-size: 15px
+    }
+
+    .float small {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .float>.i {
+      color: var(--g2);
+      margin-left: 20px
+    }
+
+    .cap {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--coral)
+    }
+
+    .cap::before {
+      content: "";
+      width: 56px;
+      height: 1px;
+      background: var(--coral)
+    }
+
+    .cap span {
+      color: var(--muted)
+    }
+
+    /* trust strip */
+    .strip {
+      border-block: 1px solid var(--line);
+      padding: 22px 0
+    }
+
+    .strip .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 32px
+    }
+
+    .strip small {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--muted)
+    }
+
+    .strip span {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .strip .i {
+      color: var(--coral)
+    }
+
+    /* services */
+    .head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 56px
+    }
+
+    .head .lead {
+      justify-self: end
+    }
+
+    .svc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-block: 1px solid var(--line)
+    }
+
+    .svc a {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 40px 36px 40px 0;
+      transition: background .2s
+    }
+
+    .svc a+a {
+      border-left: 1px solid var(--line);
+      padding-left: 36px;
+      padding-right: 0
+    }
+
+    .ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--g);
+      flex: none
+    }
+
+    .ico .i {
+      width: 26px;
+      height: 26px
+    }
+
+    .ico.pe {
+      background: var(--peach);
+      color: var(--coral)
+    }
+
+    .svc small {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .svc h3 {
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 2px 0 4px
+    }
+
+    .svc p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 30ch
+    }
+
+    .go {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--g);
+      flex: none;
+      transition: background .2s, color .2s
+    }
+
+    .svc a:hover .go {
+      background: var(--g);
+      color: #fff
+    }
+
+    /* safety */
+    .safe {
+      background: var(--mint)
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 72px;
+      align-items: start
+    }
+
+    .safe .lead {
+      margin-bottom: 28px
+    }
+
+    .steps {
+      list-style: none;
+      border-top: 1px solid #bfdccf
+    }
+
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid #bfdccf
+    }
+
+    .steps .c {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--g);
+      display: grid;
+      place-items: center;
+      flex: none
+    }
+
+    .steps b {
+      display: block;
+      font-size: 17px
+    }
+
+    .steps span {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* driver */
+    .quote {
+      background: var(--peach);
+      border-left: 4px solid var(--coral);
+      padding: 44px 40px;
+      border-radius: 2px
+    }
+
+    .quote .c {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--coral);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px
+    }
+
+    .quote p {
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1.25;
+      font-weight: 600
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* form */
+    .join {
+      background: var(--dark);
+      color: #e8f3ee
+    }
+
+    .join .eyebrow {
+      color: var(--coral)
+    }
+
+    .join h2 {
+      color: #fff;
+      font-size: clamp(38px, 5vw, 56px)
+    }
+
+    .join p {
+      color: #b9d0c6;
+      max-width: 36ch
+    }
+
+    .join p b {
+      color: #6fd3b0;
+      font-weight: 500
+    }
+
+    .note {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 14px;
+      color: #8fb2a3
+    }
+
+    .note .i {
+      color: var(--coral);
+      margin-top: 3px
+    }
+
+    form {
+      display: grid;
+      gap: 20px
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e8f3ee
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1px solid #2c4b40;
+      background: #16382e;
+      color: #fff;
+      font-size: 15px
+    }
+
+    input::placeholder {
+      color: #6f8f82
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #6fd3b0;
+      box-shadow: 0 0 0 3px rgba(111, 211, 176, .25)
+    }
+
+    input[aria-invalid=true] {
+      border-color: #f0907a
+    }
+
+    .err {
+      color: #f4a592;
+      font-size: 13px;
+      margin-top: 6px;
+      min-height: 0
+    }
+
+    .send {
+      background: var(--coral);
+      color: #fff;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 8px
+    }
+
+    .send:hover {
+      background: #cf5d41
+    }
+
+    .ok {
+      display: none;
+      gap: 12px;
+      align-items: flex-start;
+      background: #16382e;
+      border: 1px solid #2f6a55;
+      padding: 18px;
+      border-radius: 8px;
+      color: #d4efe4;
+      font-size: 15px
+    }
+
+    .ok .i {
+      color: #6fd3b0;
+      margin-top: 3px
+    }
+
+    .ok.show {
+      display: flex
+    }
+
+    /* faq */
+    .faq {
+      border-top: 1px solid var(--line)
+    }
+
+    .q {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .q>button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: none;
+      border: 0;
+      padding: 24px 0;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .q .i {
+      color: var(--g);
+      transition: transform .25s
+    }
+
+    .q.open .i {
+      transform: rotate(180deg)
+    }
+
+    .a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease
+    }
+
+    .q.open .a {
+      grid-template-rows: 1fr
+    }
+
+    .a>div {
+      overflow: hidden
+    }
+
+    .a p {
+      color: var(--muted);
+      padding: 0 40px 24px 0;
+      max-width: 60ch
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 32px;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    footer .brand {
+      font-size: 15px;
+      color: var(--ink)
+    }
+
+    footer .logo {
+      width: 34px;
+      height: 34px
+    }
+
+    footer .top {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    /* reveal (hanya aktif jika JS jalan dan gerak tidak dikurangi) */
+    @media (prefers-reduced-motion:no-preference) {
+      .js .hero .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: up .7s ease forwards
+      }
+
+      .js .hero .rv:nth-child(2) {
+        animation-delay: .12s
+      }
+
+      .js .hero .rv:nth-child(3) {
+        animation-delay: .24s
+      }
+    }
+
+    @keyframes up {
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    /* responsive */
+    @media (max-width:960px) {
+      section {
+        padding: 72px 0
+      }
+
+      .hero-grid,
+      .split,
+      .head,
+      .svc {
+        grid-template-columns: 1fr
+      }
+
+      .head .lead {
+        justify-self: start
+      }
+
+      .split {
+        gap: 40px
+      }
+
+      .svc a+a {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0
+      }
+
+      .art {
+        max-width: 520px
+      }
+    }
+
+    @media (max-width:860px) {
+      .burger {
+        display: block
+      }
+
+      .links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 76px;
+        background: var(--bg);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 20px;
+        border-bottom: 1px solid var(--line);
+        display: none
+      }
+
+      .links.open {
+        display: flex
+      }
+
+      .links a {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav>.btn {
+        display: none
+      }
+    }
+
+    @media (max-width:520px) {
+      .wrap {
+        width: calc(100% - 36px)
+      }
+
+      .hero {
+        padding-top: 44px
+      }
+
+      .cta {
+        gap: 18px
+      }
+
+      .btn {
+        padding: 13px 18px
+      }
+
+      .svc a {
+        padding-block: 28px;
+        gap: 16px
+      }
+
+      .quote {
+        padding: 32px 24px
+      }
+
+      .float {
+        padding: 12px 14px
+      }
+
+      .float>.i {
+        margin-left: 8px
+      }
+
+      footer .top {
+        margin-left: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ikon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="sos" viewBox="0 0 24 24">
+      <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" />
+      <path d="M12 8v4M12 15v.5" />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </symbol>
+    <symbol id="down" viewBox="0 0 24 24">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12l3 3 5-6" />
+    </symbol>
+    <symbol id="tick" viewBox="0 0 24 24">
+      <path d="M5 12l5 5 9-10" />
+    </symbol>
+    <symbol id="bike" viewBox="0 0 24 24">
+      <circle cx="6" cy="17" r="3" />
+      <circle cx="18" cy="17" r="3" />
+      <path d="M6 17h4l3-7h3M13 10l-2-3H8" />
+    </symbol>
+    <symbol id="car" viewBox="0 0 24 24">
+      <path d="M5 16v-4l2-5h10l2 5v4M3 16h18M7 19v-3M17 19v-3" />
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 018 0v3" />
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z" />
+    </symbol>
+    <symbol id="chat" viewBox="0 0 24 24">
+      <path d="M4 5h16v11H9l-5 4z" />
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="user" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="3.5" />
+      <path d="M5 20c1-4 4-5 7-5s6 1 7 5" />
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <header id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="GOSIS, ke atas"><span class="logo"><svg class="i">
+            <use href="#shield" />
+          </svg></span>GOSIS</a>
+      <nav class="links" id="menu" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a><a href="#keamanan">Keamanan</a><a href="#driver">Untuk driver</a><a
+          href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-g" href="#daftar">Jadi driver <svg class="i">
+          <use href="#arrow" />
+        </svg></a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><svg
+          class="i">
+          <use href="#menu" />
+        </svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill rv">Perjalanan khusus perempuan</span>
+          <h1 class="rv">GOSIS, perjalanan nyaman <em>sesama perempuan.</em></h1>
+          <div class="rv">
+            <p class="lead">Pergi dengan lebih tenang—pilih motor atau mobil, temukan driver perempuan, dan tetap
+              terhubung dengan orang yang kamu percaya.</p>
+            <div class="cta">
+              <a class="btn btn-g" href="#layanan">Pilih perjalanan <svg class="i">
+                  <use href="#arrow" />
+                </svg></a>
+              <a class="link" href="#keamanan">Kenali fitur keamanan <svg class="i">
+                  <use href="#down" />
+                </svg></a>
+            </div>
+            <ul class="ticks">
+              <li><svg class="i">
+                  <use href="#check" />
+                </svg>Driver perempuan</li>
+              <li><svg class="i">
+                  <use href="#check" />
+                </svg>Berbagi perjalanan</li>
+              <li><svg class="i">
+                  <use href="#check" />
+                </svg>Akses bantuan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="art">
+          <div class="photo">
+            <!-- Ganti SVG ini dengan foto: <img src="foto.jpg" alt="Pengendara perempuan di atas skuter" style="width:100%;height:100%;object-fit:cover"> -->
+            <img src="gosis-rider.jpg"
+              style="width: 100%;height: 100%;object-fit: cover;">
+            
+          </div>
+          <div class="float">
+            <span class="logo"><svg class="i">
+                <use href="#user" />
+              </svg></span>
+            <div><b>Sesama perempuan</b><small>Lebih nyaman di setiap perjalanan</small></div>
+            <svg class="i">
+              <use href="#tick" />
+            </svg>
+          </div>
+          <div class="cap">01 <span>GOSIS RIDE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap">
+        <small>DIRANCANG DENGAN PEDULI</small>
+        <span><svg class="i">
+            <use href="#shield" />
+          </svg>Keamanan diutamakan</span>
+        <span><svg class="i">
+            <use href="#chat" />
+          </svg>Privasi diperhatikan</span>
+        <span><svg class="i">
+            <use href="#clock" />
+          </svg>Perjalanan sesuai ritmemu</span>
+      </div>
+    </div>
+
+    <section id="layanan">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="eyebrow">Pilih cara jalanmu</span>
+            <h2>Satu tujuan, pilihan yang pas.</h2>
+          </div>
+          <p class="lead">Untuk hari yang padat, pulang malam, atau sekadar ingin perjalanan yang terasa lebih nyaman.
+          </p>
+        </div>
+        <div class="svc">
+          <a href="#daftar"><span class="ico"><svg class="i">
+                <use href="#bike" />
+              </svg></span>
+            <div><small>Cepat &amp; praktis</small>
+              <h3>GOSIS Motor</h3>
+              <p>Untuk perjalanan harian yang gesit bersama driver perempuan.</p>
+            </div>
+            <span class="go"><svg class="i">
+                <use href="#arrow" />
+              </svg></span>
+          </a>
+          <a href="#daftar"><span class="ico pe"><svg class="i">
+                <use href="#car" />
+              </svg></span>
+            <div><small>Lebih lega</small>
+              <h3>GOSIS Mobil</h3>
+              <p>Ruang lebih nyaman untuk perjalanan sendiri atau bersama teman.</p>
+            </div>
+            <span class="go"><svg class="i">
+                <use href="#arrow" />
+              </svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="safe" id="keamanan">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Rasa aman bukan fitur tambahan</span>
+          <h2>Perhatian kecil, berarti besar.</h2>
+          <p class="lead">Alat bantu keselamatan dibuat mudah ditemukan, agar kamu bisa fokus pada perjalanan.</p>
+          <a class="link" href="#faq">Lihat jawaban pertanyaan umum <svg class="i">
+              <use href="#arrow" />
+            </svg></a>
+        </div>
+        <ol class="steps">
+          <li><span class="c"><svg class="i">
+                <use href="#sos" />
+              </svg></span>
+            <div><b>SOS satu sentuhan</b><span>Panggil bantuan dan bagikan lokasi saat kamu membutuhkannya.</span></div>
+          </li>
+          <li><span class="c"><svg class="i">
+                <use href="#lock" />
+              </svg></span>
+            <div><b>PIN sebelum berangkat</b><span>Pastikan kamu naik kendaraan dan bersama driver yang tepat.</span>
+            </div>
+          </li>
+          <li><span class="c"><svg class="i">
+                <use href="#pin" />
+              </svg></span>
+            <div><b>Lokasi dibagikan</b><span>Bagikan perjalanan kepada orang-orang yang kamu percaya.</span></div>
+          </li>
+          <li><span class="c"><svg class="i">
+                <use href="#heart" />
+              </svg></span>
+            <div><b>Privasi dijaga</b><span>Informasi pribadi tidak perlu terlihat sepanjang perjalanan.</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="driver">
+      <div class="wrap split" style="grid-template-columns:1.1fr 1fr;align-items:center">
+        <div>
+          <span class="eyebrow">Ruang untuk perempuan di jalan</span>
+          <h2>Jadilah bagian dari perjalanan mereka.</h2>
+          <p class="lead">Atur waktu kerjamu, temani perjalanan sesama perempuan, dan tumbuh bersama komunitas driver
+            GOSIS.</p>
+          <ul class="ticks col">
+            <li><svg class="i">
+                <use href="#check" />
+              </svg>Jadwal kerja yang fleksibel</li>
+            <li><svg class="i">
+                <use href="#check" />
+              </svg>Proses verifikasi identitas</li>
+            <li><svg class="i">
+                <use href="#check" />
+              </svg>Pilihan layanan motor dan mobil</li>
+          </ul>
+          <a class="link" href="#daftar">Mulai pendaftaran <svg class="i">
+              <use href="#arrow" />
+            </svg></a>
+        </div>
+        <figure class="quote">
+          <span class="c"><svg class="i">
+              <use href="#heart" />
+            </svg></span>
+          <p>“Setiap perjalanan lebih berarti saat kita saling menjaga.”</p>
+          <small>— Semangat komunitas GOSIS</small>
+        </figure>
+      </div>
+    </section>
+
+    <section class="join" id="daftar">
+      <div class="wrap split" style="grid-template-columns:1fr 1fr;gap:64px">
+        <div>
+          <span class="eyebrow">Langkah pertama</span>
+          <h2>Mulai dari sini.</h2>
+          <p>Kenalkan dirimu. <b>Tim GOSIS</b> dapat menindaklanjuti minatmu bergabung sebagai driver.</p>
+          <div class="note"><svg class="i">
+              <use href="#lock" />
+            </svg><span>Pendaftaran contoh ini tersimpan hanya di perangkatmu.</span></div>
+        </div>
+        <form id="form" novalidate>
+          <div><label for="nama">Nama lengkap</label><input id="nama" name="nama" autocomplete="name"
+              placeholder="Nama sesuai identitas">
+            <div class="err" id="e-nama" role="alert"></div>
+          </div>
+          <div><label for="hp">Nomor telepon</label><input id="hp" name="hp" type="tel" inputmode="tel"
+              autocomplete="tel" placeholder="08xxxxxxxxxx">
+            <div class="err" id="e-hp" role="alert"></div>
+          </div>
+          <div><label for="kota">Kota domisili</label><input id="kota" name="kota" autocomplete="address-level2"
+              placeholder="Contoh: Medan">
+            <div class="err" id="e-kota" role="alert"></div>
+          </div>
+          <button class="btn send" type="submit">Kirim minat bergabung <svg class="i">
+              <use href="#arrow" />
+            </svg></button>
+          <div class="ok" id="ok" role="status"><svg class="i">
+              <use href="#check" />
+            </svg><span>Terima kasih, <b id="ok-nama"></b>. Minat bergabungmu sudah tercatat.</span></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap split" style="grid-template-columns:1fr 1.6fr">
+        <div><span class="eyebrow">Bantuan &amp; informasi</span>
+          <h2>Yang sering ditanyakan.</h2>
+        </div>
+        <div class="faq">
+          <div class="q"><button aria-expanded="false">Siapa yang bisa menggunakan GOSIS?<svg class="i">
+                <use href="#chev" />
+              </svg></button>
+            <div class="a">
+              <div>
+                <p>GOSIS dirancang untuk penumpang perempuan, dengan driver perempuan yang telah melalui proses
+                  verifikasi identitas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="q"><button aria-expanded="false">Bisa memilih motor atau mobil?<svg class="i">
+                <use href="#chev" />
+              </svg></button>
+            <div class="a">
+              <div>
+                <p>Bisa. GOSIS Motor cocok untuk perjalanan harian yang cepat, sedangkan GOSIS Mobil memberi ruang lebih
+                  lega.</p>
+              </div>
+            </div>
+          </div>
+          <div class="q"><button aria-expanded="false">Bagaimana fitur keselamatan membantu?<svg class="i">
+                <use href="#chev" />
+              </svg></button>
+            <div class="a">
+              <div>
+                <p>Ada SOS satu sentuhan, PIN sebelum berangkat, dan berbagi lokasi perjalanan, semuanya mudah dijangkau
+                  selama perjalanan.</p>
+              </div>
+            </div>
+          </div>
+          <div class="q"><button aria-expanded="false">Apakah nomor telepon saya dibagikan?<svg class="i">
+                <use href="#chev" />
+              </svg></button>
+            <div class="a">
+              <div>
+                <p>Tidak secara terbuka. Panggilan dan pesan dibuat agar nomor pribadimu tidak perlu terlihat oleh pihak
+                  lain.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo"><svg class="i">
+            <use href="#shield" />
+          </svg></span>GOSIS</a>
+      <span>Lebih nyaman, sesama perempuan.</span>
+      <a class="top" href="#top">Kembali ke atas <svg class="i">
+          <use href="#up" />
+        </svg></a>
+      <span>© 2026 GOSIS</span>
+    </div>
+  </footer>
+
+  <script>
+      (function () {
+        var $ = function (s, r) { return (r || document).querySelector(s) };
+        var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)) };
+
+        // header: bayangan saat scroll
+        var head = $('header');
+        var onScroll = function () { head.classList.toggle('scrolled', window.scrollY > 8) };
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+        // menu mobile
+        var burger = $('#burger'), menu = $('#menu');
+        function setMenu(open) {
+          menu.classList.toggle('open', open);
+          burger.setAttribute('aria-expanded', open);
+          burger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+          burger.firstElementChild.firstElementChild.setAttribute('href', open ? '#close' : '#menu');
+        }
+        burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')) });
+        all('#menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false) }) });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false) });
+
+        // FAQ accordion
+        all('.q>button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var q = b.parentElement, open = !q.classList.contains('open');
+            q.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+          });
+        });
+
+        // form pendaftaran
+        var form = $('#form'), ok = $('#ok');
+        var rules = {
+          nama: function (v) { return v.length < 3 ? 'Isi nama lengkap sesuai identitas.' : '' },
+          hp: function (v) { return /^(\+62|62|0)8[1-9][0-9]{7,11}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Nomor tidak valid. Contoh: 081234567890.' },
+          kota: function (v) { return v.length < 2 ? 'Isi kota domisilimu.' : '' }
+        };
+        function check(k) {
+          var i = $('#' + k), m = rules[k](i.value.trim());
+          $('#e-' + k).textContent = m; i.setAttribute('aria-invalid', m ? 'true' : 'false');
+          return !m;
+        }
+        Object.keys(rules).forEach(function (k) {
+          $('#' + k).addEventListener('blur', function () { check(k) });
+          $('#' + k).addEventListener('input', function () { if ($('#' + k).getAttribute('aria-invalid') === 'true') check(k) });
+        });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault(); ok.classList.remove('show');
+          var valid = Object.keys(rules).map(check).every(Boolean);
+          if (!valid) { var bad = $('[aria-invalid=true]'); if (bad) bad.focus(); return }
+          var data = { nama: $('#nama').value.trim(), hp: $('#hp').value.trim(), kota: $('#kota').value.trim(), at: new Date().toISOString() };
+          // Demo: simpan di perangkat. Nanti ganti dengan fetch('/api/v1/drivers', {method:'POST', ...}) ke Laravel.
+          try {
+            var list = JSON.parse(localStorage.getItem('gosis_minat') || '[]');
+            list.push(data); localStorage.setItem('gosis_minat', JSON.stringify(list));
+          } catch (err) { }
+          $('#ok-nama').textContent = data.nama.split(' ')[0];
+          ok.classList.add('show'); form.reset();
+        });
+      })();
+  </script>
+</body>
+
+</html>
